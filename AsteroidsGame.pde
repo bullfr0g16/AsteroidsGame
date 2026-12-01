@@ -18,10 +18,12 @@ public void draw()
   for(int i=0; i<200; i++){
     nightSky[i].show();
   }
-  for(int i=0; i<veronica.size(); i++){
+  for(int i=veronica.size()-1; i>=0; i--){
     strokeWeight(1);
     veronica.get(i).show();
     veronica.get(i).move();
+    if(dist((float)veronica.get(i).getCenterX(),(float)veronica.get(i).getCenterY(), (float)bob.myCenterX, (float)bob.myCenterY)<20)
+      veronica.remove(i);
   }
   strokeWeight(1);
   bob.show();
