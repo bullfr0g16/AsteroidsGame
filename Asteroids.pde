@@ -44,4 +44,6 @@ public class Asteroid extends Floater{
   }
 
 }
+public double getCenterX(){return myCenterX;}
+public double getCenterY(){return myCenterY;}
 }
