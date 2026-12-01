@@ -13,11 +13,13 @@ public void setup()
 }
 public void draw() 
 {
+  
   background(0);
   for(int i=0; i<200; i++){
     nightSky[i].show();
   }
   for(int i=0; i<50; i++){
+    strokeWeight(1);
     veronica[i].show();
     veronica[i].move();
   }
