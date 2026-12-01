@@ -3,6 +3,11 @@ public class Asteroid extends Floater{
   public Asteroid(){
       corners=5;
       xCorners= new int[corners];
+      yCorners= new int[corners];
+      for(int i=0; i<corners; i++){
+        yCorners[i] = (int)((Math.random()*30)-15+myCenterY);
+        xCorners[i] = (int)((Math.random()*30)-15+myCenterX);
+      }
       myColor = 255;
       myCenterX=Math.random()*500;
       myCenterY=Math.random()*500;
@@ -10,9 +15,9 @@ public class Asteroid extends Floater{
       myXspeed=0;
       myYspeed=0;
       myPointDirection=Math.random()*360;
-      myXspeed= Math.random()*7;
+      myXspeed= Math.random()*10;
       myYspeed=myXspeed;
-      rot= Math.random()*80;
+      rot= Math.random()*5;
   }
   public void move(){
     
