@@ -19,6 +19,7 @@ public void draw()
   }
   for(int i=0; i<50; i++){
     veronica[i].show();
+    veronica[i].move();
   }
   strokeWeight(1);
   bob.show();
