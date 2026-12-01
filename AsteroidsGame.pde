@@ -1,14 +1,14 @@
 private Star[] nightSky=new Star[200];
 private Spaceship bob = new Spaceship();
-private Asteroid[] veronica = new Asteroid [50];
+ArrayList<Asteroid> veronica= new ArrayList<Asteroid>();
 public void setup() 
 {
  size(500,500);
  for(int i=0; i<nightSky.length; i++){
     nightSky[i]=new Star();
   }
-  for(int i=0; i<veronica.length; i++){
-    veronica[i]=new Asteroid();
+  for(int i=0; i<51; i++){
+    veronica.add(new Asteroid());
   }
 }
 public void draw() 
@@ -18,10 +18,10 @@ public void draw()
   for(int i=0; i<200; i++){
     nightSky[i].show();
   }
-  for(int i=0; i<50; i++){
+  for(int i=0; i<veronica.size(); i++){
     strokeWeight(1);
-    veronica[i].show();
-    veronica[i].move();
+    veronica.get(i).show();
+    veronica.get(i).move();
   }
   strokeWeight(1);
   bob.show();
