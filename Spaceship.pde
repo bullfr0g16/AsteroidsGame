@@ -22,7 +22,7 @@ class Spaceship extends Floater
       myCenterY=(Math.random()*500);
       myXspeed=0;
       myYspeed=0;
-      myPointDirection= Math.random()*2*Math.PI;
+      myPointDirection= Math.random()*360;
     }
     
 }
