@@ -38,6 +38,7 @@ public void draw()
       if(dist((float)laser.get(i).getCenterX(),(float)laser.get(i).getCenterY(), (float)veronica.get(j).myCenterX, (float)veronica.get(j).myCenterY)<20){
         laser.remove(i);
         veronica.remove(j);
+        break;
       }
     }
   }
