@@ -1,6 +1,7 @@
 private Star[] nightSky=new Star[200];
 private Spaceship bob = new Spaceship();
-ArrayList<Asteroid> veronica= new ArrayList<Asteroid>();
+private ArrayList<Asteroid> veronica= new ArrayList<Asteroid>();
+private ArrayList<Bullet> laser = new ArrayList<Bullet>();
 public void setup() 
 {
  size(500,500);
@@ -28,6 +29,16 @@ public void draw()
   strokeWeight(1);
   bob.show();
   bob.move();
+  stroke(0);
+  fill(255);
+  for(int i=laser.size()-1; i>=0; i--){
+    laser.get(i).accelerate();
+    laser.get(i).show();
+    laser.get(i).move();
+    if(dist((float)laser.get(i).getCenterX(),(float)laser.get(i).getCenterY(), (float)bob.myCenterX, (float)bob.myCenterY)<20)
+      laser.remove(i);
+  }
+  
 }
 public void keyPressed(){
   if(key=='h'){
@@ -42,4 +53,8 @@ public void keyPressed(){
   if(key=='a'){
     bob.turn(20);
   }
+  if(key=='s'){
+    laser.add(new Bullet(bob));
+  }
+  
 }
