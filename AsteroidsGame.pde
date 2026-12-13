@@ -32,11 +32,14 @@ public void draw()
   stroke(0);
   fill(255);
   for(int i=laser.size()-1; i>=0; i--){
-    laser.get(i).accelerate();
     laser.get(i).show();
     laser.get(i).move();
-    if(dist((float)laser.get(i).getCenterX(),(float)laser.get(i).getCenterY(), (float)bob.myCenterX, (float)bob.myCenterY)<20)
-      laser.remove(i);
+    for(int j=veronica.size()-1; j>=0; j--){
+      if(dist((float)laser.get(i).getCenterX(),(float)laser.get(i).getCenterY(), (float)veronica.get(j).myCenterX, (float)veronica.get(j).myCenterY)<20){
+        laser.remove(i);
+        veronica.remove(j);
+      }
+    }
   }
   
 }
